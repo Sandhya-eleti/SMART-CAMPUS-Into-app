@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173b66">
+  <title>Smart Campus | Navigation & Resource Management</title>
+  <style>
+    :root{--navy:#173b66;--blue:#2563eb;--pale:#eff6ff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7fb;--white:#fff;--green:#15803d;--amber:#b45309}
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:var(--navy);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:#ffffff22;display:grid;place-items:center;font-size:23px}
+    h1{font-size:20px;margin:0}header p{margin:4px 0 0;color:#dbeafe;font-size:12px}
+    nav{display:flex;gap:8px;flex-wrap:wrap}nav button{border:0;background:transparent;color:#eaf2ff;padding:10px 13px;border-radius:9px;cursor:pointer;font-weight:600}
+    nav button.active,nav button:hover{background:#ffffff22;color:white}
+    main{max-width:1180px;margin:28px auto;padding:0 20px}.welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+    .welcome h2{margin:0 0 6px;font-size:25px}.welcome p{margin:0;color:var(--muted)}
+    .date{color:var(--muted);font-size:13px;background:white;border:1px solid var(--line);padding:10px 13px;border-radius:10px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}.stat,.panel,.tile{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 3px 12px #0f172a08}
+    .stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:8px;color:var(--navy)}
+    .grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.panel h3{margin:0 0 14px;font-size:17px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .tile{cursor:pointer;text-align:left;transition:.15s}.tile:hover{border-color:#93c5fd;transform:translateY(-2px)}.tile .emoji{font-size:25px}.tile strong{display:block;margin:10px 0 4px}.tile span:last-child{font-size:12px;color:var(--muted)}
+    .activity{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.activity:last-child{border:0}.dot{width:9px;height:9px;background:#3b82f6;border-radius:50%;margin-top:5px;flex:none}
+    .activity strong{font-size:13px}.activity p{font-size:12px;color:var(--muted);margin:4px 0 0}
+    .section{display:none}.section.active{display:block}.section-title{margin:0 0 18px}.section-title h2{margin:0 0 5px}.section-title p{margin:0;color:var(--muted)}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.toolbar input,.toolbar select,.form-row input,.form-row select,.form-row textarea{border:1px solid var(--line);border-radius:9px;padding:11px 12px;font:inherit;background:white;min-width:160px}
+    .toolbar input{flex:1}.item-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.item{background:white;border:1px solid var(--line);border-radius:13px;padding:16px}.item h3{margin:0 0 7px;font-size:16px}.item p{margin:5px 0;color:var(--muted);font-size:13px}
+    .tag{display:inline-block;font-size:11px;padding:5px 8px;border-radius:20px;background:#dcfce7;color:var(--green);font-weight:bold}.tag.busy{background:#fef3c7;color:var(--amber)}.tag.info{background:#dbeafe;color:#1d4ed8}
+    .btn{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 14px;cursor:pointer;font-weight:600}.btn.secondary{background:#eaf1ff;color:#1d4ed8}.btn:hover{filter:brightness(.96)}
+    .form-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.form-row input,.form-row select{flex:1}.notice{padding:12px;background:var(--pale);border-radius:10px;color:#1e40af;font-size:13px;margin-top:12px}
+    footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+    @media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+    @media(max-width:560px){header{padding:15px 4%}nav{width:100%}nav button{flex:1;padding:9px 5px;font-size:12px}main{padding:0 13px;margin:20px auto}.item-list,.quick{grid-template-columns:1fr}.welcome h2{font-size:21px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">🎓</div><div><h1>Smart Campus</h1><p>Navigation & Resource Management System</p></div></div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-page="dashboard">Dashboard</button>
+    <button data-page="navigation">Navigation</button>
+    <button data-page="rooms">Rooms</button>
+    <button data-page="events">Events</button>
+    <button data-page="resources">Resources</button>
+  </nav>
+</header>
+<main>
+  <section id="dashboard" class="section active">
+    <div class="welcome"><div><h2>Welcome to your campus</h2><p>Find places, check room availability and explore campus resources.</p></div><div class="date" id="today"></div></div>
+    <div class="stats">
+      <div class="stat"><small>Campus locations</small><strong>12</strong></div>
+      <div class="stat"><small>Rooms available</small><strong id="availableCount">8</strong></div>
+      <div class="stat"><small>Upcoming events</small><strong id="eventCount">3</strong></div>
+      <div class="stat"><small>Resources</small><strong>6</strong></div>
+    </div>
+    <div class="grid">
+      <div class="panel"><h3>Quick access</h3><div class="quick">
+        <button class="tile" onclick="showPage('navigation')"><span class="emoji">🧭</span><strong>Campus Navigation</strong><span>Find buildings and facilities</span></button>
+        <button class="tile" onclick="showPage('rooms')"><span class="emoji">🏫</span><strong>Room Availability</strong><span>Check available study spaces</span></button>
+        <button class="tile" onclick="showPage('events')"><span class="emoji">📅</span><strong>Campus Events</strong><span>See upcoming activities</span></button>
+        <button class="tile" onclick="showPage('resources')"><span class="emoji">📚</span><strong>Resources</strong><span>Discover useful facilities</span></button>
+      </div></div>
+      <div class="panel"><h3>Campus updates</h3>
+        <div class="activity"><span class="dot"></span><div><strong>Library study area</strong><p>Quiet study spaces are available on Level 2.</p></div></div>
+        <div class="activity"><span class="dot"></span><div><strong>Student support</strong><p>Visit the Student Hub for help and guidance.</p></div></div>
+        <div class="activity"><span class="dot"></span><div><strong>Campus reminder</strong><p>Check event details before attending.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="navigation" class="section">
+    <div class="section-title"><h2>Campus Navigation</h2><p>Search for a campus building or facility.</p></div>
+    <div class="toolbar"><input id="placeSearch" placeholder="Search locations (e.g. library)" oninput="filterPlaces()"></div>
+    <div class="item-list" id="places">
+      <article class="item" data-search="library learning study books"><h3>📚 Library</h3><p>Learning and study resources, books and computers.</p><span class="tag info">Study area</span></article>
+      <article class="item" data-search="student hub support help"><h3>🤝 Student Hub</h3><p>Student support, advice and general enquiries.</p><span class="tag info">Student services</span></article>
+      <article class="item" data-search="computer lab technology it"><h3>💻 Computer Lab</h3><p>Computers and IT facilities for practical sessions.</p><span class="tag info">Teaching space</span></article>
+      <article class="item" data-search="lecture theatre classroom teaching"><h3>🎤 Lecture Theatre</h3><p>Large teaching space for lectures and presentations.</p><span class="tag info">Teaching space</span></article>
+      <article class="item" data-search="cafeteria food cafe"><h3>☕ Cafeteria</h3><p>Food, drinks and a place to take a break.</p><span class="tag info">Food and drink</span></article>
+      <article class="item" data-search="sports centre gym fitness"><h3>⚽ Sports Centre</h3><p>Sports and fitness facilities.</p><span class="tag info">Sports</span></article>
+    </div>
+    <div class="notice">This demonstration shows campus destinations. Add your university's real building addresses, floor details and map links before using it as a live navigation service.</div>
+  </section>
+
+  <section id="rooms" class="section">
+    <div class="section-title"><h2>Room Availability</h2><p>Check sample rooms and update their availability.</p></div>
+    <div class="toolbar"><input id="roomSearch" placeholder="Search room or building" oninput="filterRooms()"><select id="roomFilter" onchange="filterRooms()"><option value="all">All rooms</option><option value="available">Available</option><option value="busy">In use</option></select></div>
+    <div class="item-list" id="roomList">
+      <article class="item room" data-status="available" data-search="A101 main building"><h3>Room A101</h3><p>Main Building · Capacity: 30</p><span class="tag">Available</span> <button class="btn secondary" onclick="toggleRoom(this)">Mark in use</button></article>
+      <article class="item room" data-status="busy" data-search="B204 technology building"><h3>Room B204</h3><p>Technology Building · Capacity: 25</p><span class="tag busy">In use</span> <button class="btn secondary" onclick="toggleRoom(this)">Mark available</button></article>
+      <article class="item room" data-status="available" data-search="C012 library"><h3>Room C012</h3><p>Library · Capacity: 12</p><span class="tag">Available</span> <button class="btn secondary" onclick="toggleRoom(this)">Mark in use</button></article>
+      <article class="item room" data-status="available" data-search="D110 science building"><h3>Room D110</h3><p>Science Building · Capacity: 40</p><span class="tag">Available</span> <button class="btn secondary" onclick="toggleRoom(this)">Mark in use</button></article>
+    </div>
+  </section>
+
+  <section id="events" class="section">
+    <div class="section-title"><h2>Campus Events</h2><p>Browse events and add a new event to this demo app.</p></div>
+    <div class="item-list" id="eventList">
+      <article class="item"><h3>🎓 Student Welcome Session</h3><p>Introduction to campus services and student life.</p><p><strong>Date:</strong> 18 December 2026 · <strong>Venue:</strong> Lecture Theatre</p><span class="tag info">Student event</span></article>
+      <article class="item"><h3>💡 Technology Workshop</h3><p>Explore new technologies and practical skills.</p><p><strong>Date:</strong> 21 December 2026 · <strong>Venue:</strong> Computer Lab</p><span class="tag info">Workshop</span></article>
+      <article class="item"><h3>🌱 Sustainability Day</h3><p>Activities and ideas for a greener campus.</p><p><strong>Date:</strong> 8 January 2027 · <strong>Venue:</strong> Main Hall</p><span class="tag info">Campus activity</span></article>
+    </div>
+    <div class="panel" style="margin-top:16px"><h3>Add an event</h3><div class="form-row"><input id="eventName" placeholder="Event name"><input id="eventDate" type="date"><input id="eventVenue" placeholder="Venue"><button class="btn" onclick="addEvent()">Add event</button></div></div>
+  </section>
+
+  <section id="resources" class="section">
+    <div class="section-title"><h2>Campus Resources</h2><p>Find useful facilities and student services.</p></div>
+    <div class="item-list">
+      <article class="item"><h3>📖 Library Services</h3><p>Books, online journals, study spaces and research support.</p><span class="tag info">Learning</span></article>
+      <article class="item"><h3>🖥️ IT Support</h3><p>Help with university accounts, Wi-Fi and computer access.</p><span class="tag info">Technology</span></article>
+      <article class="item"><h3>🧑‍🎓 Student Support</h3><p>Academic guidance, wellbeing information and student advice.</p><span class="tag info">Support</span></article>
+      <article class="item"><h3>🏃 Sports Facilities</h3><p>Sports spaces and activities for students.</p><span class="tag info">Wellbeing</span></article>
+      <article class="item"><h3>🍽️ Food and Refreshments</h3><p>Campus food and refreshment facilities.</p><span class="tag info">Facilities</span></article>
+      <article class="item"><h3>♿ Accessibility</h3><p>Information about accessible routes and campus facilities.</p><span class="tag info">Access</span></article>
+    </div>
+  </section>
+</main>
+<footer>Smart Campus Navigation & Resource Management System · Student project demonstration</footer>
+<script>
+  document.getElementById('today').textContent = new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  function showPage(page){
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(page).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+  function filterPlaces(){
+    const q=document.getElementById('placeSearch').value.toLowerCase();
+    document.querySelectorAll('#places .item').forEach(x=>x.style.display=x.dataset.search.includes(q)?'':'none');
+  }
+  function filterRooms(){
+    const q=document.getElementById('roomSearch').value.toLowerCase(),f=document.getElementById('roomFilter').value;
+    document.querySelectorAll('.room').forEach(x=>x.style.display=(x.dataset.search.includes(q)&&(f==='all'||x.dataset.status===f))?'':'none');
+  }
+  function toggleRoom(button){
+    const card=button.closest('.room'),busy=card.dataset.status==='available';
+    card.dataset.status=busy?'busy':'available';
+    const tag=card.querySelector('.tag');tag.textContent=busy?'In use':'Available';tag.className=busy?'tag busy':'tag';
+    button.textContent=busy?'Mark available':'Mark in use';
+    document.getElementById('availableCount').textContent=document.querySelectorAll('.room[data-status="available"]').length;
+    filterRooms();
+  }
+  function addEvent(){
+    const name=document.getElementById('eventName').value.trim(),date=document.getElementById('eventDate').value,venue=document.getElementById('eventVenue').value.trim();
+    if(!name||!date||!venue){alert('Please enter the event name, date and venue.');return;}
+    const card=document.createElement('article');card.className='item';
+    const heading=document.createElement('h3');heading.textContent='📌 '+name;
+    const details=document.createElement('p');details.textContent='Date: '+date+' · Venue: '+venue;
+    const tag=document.createElement('span');tag.className='tag info';tag.textContent='Added event';
+    card.append(heading,details,tag);document.getElementById('eventList').appendChild(card);
+    document.getElementById('eventName').value='';document.getElementById('eventDate').value='';document.getElementById('eventVenue').value='';
+    document.getElementById('eventCount').textContent=document.querySelectorAll('#eventList .item').length;
+  }
+  document.getElementById('availableCount').textContent=document.querySelectorAll('.room[data-status="available"]').length;
+  document.getElementById('eventCount').textContent=document.querySelectorAll('#eventList .item').length;
+</script>
+</body>
+</html>
